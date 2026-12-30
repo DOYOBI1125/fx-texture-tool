@@ -4,9 +4,9 @@
 
 ## Overview
 
-**Paint layers, get a dissolve map. Smudge, get a flowmap. Draw frames, get a sequence sheet.**
+**The tedious steps behind every effect texture, packed into one click.**
 
-A panel for making effect textures right inside Photoshop.
+You just draw. The panel blends dissolve maps, converts flowmaps and lays out sequence sheets, right inside Photoshop.
 
 <img src="docs/images/home.png" alt="FX Texture Tool home screen (simulated render)" width="420">
 
