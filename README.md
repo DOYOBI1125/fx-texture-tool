@@ -16,7 +16,7 @@
 2. Creative Cloud 데스크톱이 열리면 **설치**, 이어서 **확인**을 누릅니다.
 3. Photoshop에서 **플러그인(Plugins)** 메뉴의 **FX Texture Tool**을 엽니다.
 
-<img src="docs/images/install-ko.png" alt="설치 순서: 파일 더블 클릭, 설치, 확인, 플러그인 메뉴에서 FX Texture Tool 열기" width="520">
+<img src="docs/images/install-ko.png" alt="설치 순서: 파일 더블 클릭, 설치, 확인, 플러그인 메뉴에서 FX Texture Tool 열기" width="340">
 
 ## 지원 버전
 
