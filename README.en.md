@@ -12,7 +12,7 @@ You just draw. The panel blends dissolve maps, converts flowmaps and lays out se
 
 ## Install
 
-1. Download [FX-Texture-Tool-1.0.21.ccx](release/FX-Texture-Tool-1.0.21.ccx?raw=true) and double-click it.
+1. Download [FX-Texture-Tool-1.0.22.ccx](release/FX-Texture-Tool-1.0.22.ccx?raw=true) and double-click it.
 2. When Creative Cloud desktop opens, click **Install**, then **OK**.
 3. In Photoshop, open **FX Texture Tool** from the **Plugins** menu.
 

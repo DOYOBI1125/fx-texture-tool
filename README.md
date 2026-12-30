@@ -12,7 +12,7 @@
 
 ## 설치
 
-1. [FX-Texture-Tool-1.0.21.ccx](release/FX-Texture-Tool-1.0.21.ccx?raw=true)를 내려받아 더블 클릭합니다.
+1. [FX-Texture-Tool-1.0.22.ccx](release/FX-Texture-Tool-1.0.22.ccx?raw=true)를 내려받아 더블 클릭합니다.
 2. Creative Cloud 데스크톱이 열리면 **설치**, 이어서 **확인**을 누릅니다.
 3. Photoshop에서 **플러그인(Plugins)** 메뉴의 **FX Texture Tool**을 엽니다.
 

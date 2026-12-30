@@ -130,20 +130,21 @@ img:not([src]), img[src=""] { display: none; }
 #workFooter { padding: 0 14px 8px; }
 .frame span { overflow-wrap: anywhere; word-break: break-word; }
 
-/* One status element moves to the step that produced the message; only a message is drawn. */
+/* One status element moves to the step that produced the message; only a message is drawn.
+   status() adds .filled, and borders are spelled out, because UXP does not follow the browser on :empty or border shorthand. */
 .slot { width: 100%; }
 #status { margin: 0; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
-#status:not(:empty) { margin: 8px 0 0; padding: 7px 9px; border-radius: 6px; background: #1c1c20; border: 1px solid #2b2b30; line-height: 1.4; }
+#status.filled { margin: 8px 0 0; padding: 7px 9px; border-radius: 6px; background: #1c1c20; border-width: 1px; border-style: solid; border-color: #2b2b30; line-height: 1.4; }
 #status.error { color: #ffc2a9; }
 #feedback .btn { min-height: 34px; margin: 6px 0 0; font-size: 13px; }
 /* Entry messages on the sequence screen read as the line under the heading. */
-#sequenceTopSlot #status:not(:empty) { margin: 10px 0 0; padding: 2px 0 2px 10px; background: transparent; border: 0; border-left: 4px solid #e8662a; border-radius: 0; color: #ffffff; font-size: 19px; font-weight: 700; }
-#sequenceTopSlot #status.error:not(:empty) { color: #ffc2a9; }
+#sequenceTopSlot #status.filled { margin: 10px 0 0; padding: 2px 0 2px 10px; background: transparent; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 4px; border-style: solid; border-color: #e8662a; border-radius: 0; color: #ffffff; font-size: 19px; font-weight: 700; }
+#sequenceTopSlot #status.error.filled { color: #ffc2a9; }
 #sequencePage #sequenceTopSlot + .btn { margin-top: 14px; }
 /* Home results stay inside their card, in the card's own colours. */
 #flowSlot #feedbackScroll, #materialSlot #feedbackScroll, #sequenceSlot #feedbackScroll { padding: 0 8px 8px; }
-#flowSlot #status:not(:empty), #materialSlot #status:not(:empty) { background: #c6d42c; border: 1px solid #17190a; color: #17190a; font-size: 12px; font-weight: 600; }
-#sequenceSlot #status:not(:empty) { background: #e8662a; border: 1px solid #1c0d05; color: #1c0d05; font-size: 12px; font-weight: 600; }
+#flowSlot #status.filled, #materialSlot #status.filled { background: #c6d42c; border-width: 1px; border-style: solid; border-color: #17190a; color: #17190a; font-size: 12px; font-weight: 600; }
+#sequenceSlot #status.filled { background: #e8662a; border-width: 1px; border-style: solid; border-color: #1c0d05; color: #1c0d05; font-size: 12px; font-weight: 600; }
 #homeSlot #feedbackScroll { padding: 0 10px 6px; }
 
 /* A short panel gives the height to the layer list rather than to the band and buttons. */
@@ -163,7 +164,7 @@ img:not([src]), img[src=""] { display: none; }
   .art img { width: 196px; height: 196px; }
 }
 @media (max-width: 260px) {
-  #sequenceTopSlot #status:not(:empty) { font-size: 16px; }
+  #sequenceTopSlot #status.filled { font-size: 16px; }
 }
 @media (max-height: 520px) {
   #dissolveActions #feedbackScroll { max-height: 96px; }

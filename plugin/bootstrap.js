@@ -1,7 +1,7 @@
 "use strict";
 // Register the manifest entrypoint before loading feature code. No document API is used.
 const { entrypoints } = require("uxp");
-const VERSION = "1.0.21";
+const VERSION = "1.0.22";
 let initialized = false, waitingForDOM = false, panelActions;
 async function provenance() {
   try {
@@ -17,7 +17,7 @@ function failure(error) {
   const notice = document.getElementById("startupStatus");
   if (notice) notice.textContent = message;
   const status = document.getElementById("status");
-  if (status) status.textContent = message;
+  if (status) { status.textContent = message; status.className = "filled"; }
 }
 function mount(rootNode) {
   const panel = document.getElementById("vfx-panel");

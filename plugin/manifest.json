@@ -2,7 +2,7 @@
   "manifestVersion": 5,
   "id": "local.photoshop.vfx.tools.prototype",
   "name": "FX Texture Tool",
-  "version": "1.0.21",
+  "version": "1.0.22",
   "main": "index.html",
   "icons": [
     {
@@ -32,7 +32,7 @@
       "type": "panel",
       "id": "vfxTools",
       "label": {
-        "default": "FX Texture Tool 1.0.21"
+        "default": "FX Texture Tool 1.0.22"
       },
       "icons": [
         {

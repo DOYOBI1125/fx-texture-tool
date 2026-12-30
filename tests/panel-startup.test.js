@@ -130,7 +130,7 @@ test("Unreal copy sends exact bundled UTF-8 text only on click and reports succe
   assert.equal(node("copyUnrealMaterial").disabled,false);
   writeFailure = true; await click("copyUnrealMaterial");
   assert.match(node("status").textContent,/clipboard\sblocked/);
-  assert.equal(node("status").className,"error");
+  assert.equal(node("status").className,"error filled");
   readFailure = true; await click("copyUnrealMaterial");
   assert.match(node("status").textContent,/bundled\sgraph\scould\snot\sbe\sread/);
   assert.equal(writes,2); assert.equal(h.hostReads,0);
@@ -960,4 +960,31 @@ test("without notifications the screen, Refresh and the history check still work
   f.layers.unshift(pixel(5, "d")); f.doc.activeHistoryState = {id:101};
   await settle(1100);
   assert.deepEqual(f.list(), ["+d","+c","+b","+a"]);
+});
+
+test("the message box is drawn only while there is a message", async () => {
+  // UXP does not follow the browser on :empty, so the box hangs on a class that status() sets.
+  const css = fs.readFileSync(path.join(fixedRoot, "style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.doesNotMatch(css, /:empty/);
+  for (const [, selectors, body] of css.matchAll(/([^{}]*#status[^{}]*)\{([^{}]*)\}/g)) {
+    if (/(^|;|\s)(padding|background|border[\w-]*|margin)\s*:(?!\s*0\s*;)/.test(body))
+      for (const selector of selectors.split(",")) assert.match(selector, /#status(\.error)?\.filled/, selector.trim());
+    assert.doesNotMatch(body, /(^|;|\s)border(-top|-right|-bottom|-left)?\s*:/, "border shorthand: " + selectors.trim());
+  }
+  // Photoshop showed a side colour losing to the base border-color, so overrides use the same property names.
+  assert.doesNotMatch(css, /border-(top|right|bottom|left)-(color|style)/);
+  assert.match(css, /#sequenceTopSlot #status\.filled \{[^}]*border-left-width: 4px;[^}]*border-color: #e8662a;/);
+  const {doc,h,click} = homeFixture();
+  const filled = () => /\bfilled\b/.test(h.nodes.get("status").className || "");
+  const check = step => assert.equal(filled(), h.nodes.get("status").textContent !== "", step);
+  check("startup"); assert.equal(filled(), false);
+  await click("openDissolve");
+  assert.equal(h.nodes.get("status").textContent, ""); assert.equal(filled(), false, "no message on entering Dissolve");
+  check("enter");
+  await click("homeButton"); check("home"); assert.equal(filled(), false);
+  doc.mode = "Grayscale";
+  await click("openSequence"); check("failure"); assert.equal(filled(), true);
+  assert.match(h.nodes.get("status").className, /\berror\b/);
+  await click("openDissolve"); await click("homeButton");
+  assert.equal(h.nodes.get("status").textContent, ""); assert.equal(filled(), false, "the box leaves with the message");
 });

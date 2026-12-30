@@ -359,7 +359,7 @@ press($("onionRefresh"), () => run(async () => {
 }, undefined, true, "onionSlot"));
 $("onionEnabled").addEventListener("change", () => { if (!$("onionEnabled").checked) $("onionPreview").src=""; });
 function status(text, error = false) {
-  $("status").className = error ? "error" : "";
+  $("status").className = [error ? "error" : "", text ? "filled" : ""].filter(Boolean).join(" ");
   // Keep the last two words of each line together so no word is left alone.
   $("status").textContent = text.replace(/ (?=\S+$)/gm, "\u00a0");
   $("feedbackScroll").scrollTop = 0;
