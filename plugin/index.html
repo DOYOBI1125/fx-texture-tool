@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>
+<div id="vfx-panel"><div id="scrollArea">
+<div id="pageHeader" style="display:none"><div id="pageTitle"></div><div class="btn" role="button" tabindex="0" id="homeButton" aria-label="Back to tool selection">Home</div></div>
+<section id="home">
+<div class="card dissolveCard">
+<div class="cardMain" id="openDissolve" role="button" tabindex="0" aria-label="Dissolve Texture">
+<div class="cardText"><div class="cardTitle"><div>Dissolve</div><div>Texture</div></div><div class="cardSub"><div>Paint layers.</div><div>Get a dissolve map.</div></div></div>
+<div class="art"><img src="icons/Sample01.png" alt="Dissolve map sample"></div>
+<div class="cardHit"></div>
+</div>
+</div>
+<div class="card flowCard">
+<div class="cardMain" id="openFlow" role="button" tabindex="0" aria-label="Flowmap">
+<div class="cardText"><div class="cardTitle"><div>Flowmap</div></div><div class="copySpace"></div><div class="cardSub"><div>Smudge the UVs.</div><div>Get a flow.</div></div></div>
+<div class="art"><img src="icons/Sample02.png" alt="Flowmap sample"></div>
+<div class="cardHit"></div>
+</div>
+<div class="btn" role="button" tabindex="0" id="copyUnrealMaterial">Copy Unreal Material</div>
+<div class="slot" id="flowSlot"></div>
+<div class="slot" id="materialSlot"></div>
+</div>
+<div class="card sequenceCard">
+<div class="cardMain" id="openSequence" role="button" tabindex="0" aria-label="Frame Sequence">
+<div class="cardText"><div class="cardTitle"><div>Frame</div><div>Sequence</div></div><div class="cardSub"><div>Draw frames.</div><div>Get a sheet.</div></div></div>
+<div class="art"><img id="sequenceSample" src="icons/Sample03.png" alt="3×3 sheet with nine frames of a bursting effect"></div>
+<div class="cardHit"></div>
+</div>
+<div class="slot" id="sequenceSlot"></div>
+</div>
+<div id="homeFooter"><div>FX Texture Tool</div><p id="startupStatus" role="status">1.0.21 loading</p></div>
+</section>
+<section id="sequencePage" style="display:none">
+<div class="stepTitle">Draw one image per&nbsp;frame</div>
+<div class="slot" id="sequenceTopSlot"></div>
+<div class="btn" role="button" tabindex="0" uxp-variant="cta" id="insertSequence">Add Next Frame</div>
+<div class="slot" id="insertSlot"></div>
+<p class="hint">Add frames here, not in the&nbsp;Timeline.</p>
+<div class="sequenceEnd">
+<div class="stepTitle">All frames drawn?</div>
+<div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="exportSequence">Create Frame Sheet</div>
+<div class="slot" id="exportSlot"></div>
+<p class="hint">Empty cells become black.</p>
+</div>
+</section>
+<section id="dissolveEmpty" style="display:none"><p id="emptyMessage" role="status">Open or Create a Document</p></section>
+<section id="dissolvePage" style="display:none">
+<div class="stepHead"><h4>Select Layers</h4><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="refresh">Refresh</div></div>
+<p class="hint">Order: bottom → top</p>
+<div class="slot" id="layersSlot"></div>
+<p id="noLayers" role="status" style="display:none">Add a layer to this document.</p>
+<div class="layerTable" role="table" aria-label="Layers in the current document"><div class="layerRow layerHead" role="row"><div class="checkCell" role="columnheader"><input id="selectAll" type="checkbox" aria-label="No selectable layers" aria-checked="false" disabled></div><span class="nameCell" role="columnheader">Select All</span><span class="stateCell" role="columnheader" id="opacityHead">New Opacity</span></div>
+<div id="frames" role="rowgroup"></div></div>
+</section>
+<section class="step" id="advancedBody" aria-labelledby="advancedHeading" style="display:none">
+<h3 id="advancedHeading">Advanced Options</h3><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="closeAdvanced">Close Advanced&nbsp;Options</div>
+<div class="slot" id="advancedSlot"></div>
+<p>Each later shape must fit inside the earlier one.</p>
+<label>Silhouette from <select id="mask"><option selected value="alpha">Alpha only</option><option value="luminance">Alpha and brightness</option></select></label>
+<div class="disclosure"><div class="btn toggle" role="button" tabindex="0" uxp-variant="secondary" id="timingToggle" aria-expanded="false">Set Dissolve Timing</div><div id="timingBody" style="display:none"><p>Start at 0 and stay below 1.</p><div id="timingFields"></div><div class="slot" id="timingSlot"></div></div></div>
+<div class="disclosure"><div class="btn toggle" role="button" tabindex="0" uxp-variant="secondary" id="blankToggle" aria-expanded="false">Prepare Blank Layers</div><div id="blankBody" style="display:none">
+<label>Document <select id="documentMode"><option selected value="new">New document</option><option value="current">Add to current</option></select></label>
+<label>New document size (px) <input id="canvasSize" type="number" min="1" max="8192" value="1024"></label>
+<label>New document depth <select id="depth"><option selected value="8">8bit</option><option value="16">16bit</option></select></label>
+<label>Blank drawing count <input id="frameCount" type="number" min="1" max="32" value="4"></label>
+<div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="prepare">Create Blank Layers</div><div class="slot" id="prepareSlot"></div><p>Then draw white silhouettes.</p>
+</div></div>
+<div class="disclosure"><div class="btn toggle" role="button" tabindex="0" uxp-variant="secondary" id="individualToggle" aria-expanded="false">Add Layers One by&nbsp;One</div><div id="individualBody" style="display:none"><select id="layers"></select><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="add">Add to List</div><div class="slot" id="addSlot"></div></div></div>
+<div class="disclosure"><div class="btn toggle" role="button" tabindex="0" uxp-variant="secondary" id="compareToggle" aria-expanded="false">Onion Skin and&nbsp;Preview</div><div id="compareBody" style="display:none">
+<label><input id="onionEnabled" type="checkbox" checked>Show comparison in panel</label>
+<label>Reference drawing <select id="onionFrame"></select></label>
+<label>Previous / next opacity <input id="onionOpacity" type="range" min="0" max="1" step="0.05" value="0.35"></label>
+<div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="onionRefresh">Compare Overlay</div><div class="slot" id="onionSlot"></div><img id="onionPreview" alt="Previous cyan · current white · next magenta">
+<p class="hint">Needs 100% layer opacity.</p>
+<div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="calculate">Calculate Only</div><div class="slot" id="calculateSlot"></div>
+<label>Dissolve progress <input id="time" type="range" min="0" max="1" step="0.001" value="0"></label><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="dissolvePreview">Preview Dissolve</div><div class="slot" id="previewSlot"></div>
+<div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="output">Output Result</div><div class="slot" id="outputSlot"></div>
+</div></div>
+</section>
+<div id="workFooter" style="display:none"><p id="previewLabel" style="display:none"></p><img id="preview" alt="Result preview"></div>
+<section class="step" id="diagnosticsBody" aria-labelledby="diagnosticsHeading" style="display:none"><h3 id="diagnosticsHeading">Diagnostics</h3><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="closeDiagnostics">Close Diagnostics</div><div class="slot" id="diagnosticsSlot"></div><p id="previewMetrics"></p><p>These tests create test&nbsp;documents.</p><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="stage0">Run Connection Test</div><div class="slot" id="stage0Slot"></div><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="nativeCancel">Run Cancel Test</div><div class="slot" id="cancelTestSlot"></div><textarea id="report" readonly></textarea></section>
+</div>
+<div id="dissolveActions" role="group" aria-label="Dissolve steps" style="display:none">
+<div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="autoOpacity" aria-describedby="opacityDone" aria-disabled="true">Distribute Opacity</div>
+<p id="opacityDone" role="status" style="display:none"></p>
+<div class="slot" id="distributeSlot"></div>
+<div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="exportSDF" aria-disabled="true">Create Dissolve Texture</div>
+<div class="slot" id="createSlot"></div>
+</div>
+<div class="slot" id="homeSlot"><div id="feedback" style="display:none"><div id="feedbackScroll"><p id="status" role="status"></p><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="cancel" style="display:none">Cancel</div></div></div></div>
+</div><script src="bootstrap.js"></script></body></html>

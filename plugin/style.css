@@ -1,0 +1,171 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body, #vfx-panel { color: #f4f4f2; background: #101012; font: 13px "Segoe UI", "Malgun Gothic", sans-serif; }
+#vfx-panel { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; min-width: 0; }
+#vfx-panel.homeView { background: #000; }
+#scrollArea { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+#scrollArea > * { flex-shrink: 0; }
+h3, h4, p { margin: 0; }
+h3 { font-size: 16px; font-weight: 600; }
+h4 { font-size: 16px; font-weight: 600; }
+p { margin: 8px 0; line-height: 1.4; }
+.hint, .layerNote, #previewMetrics { color: #a9a9ae; font-size: 12px; }
+
+/* Buttons are plain elements so their size and colour do not depend on native styling. */
+.btn {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 46px; margin: 8px 0 0; padding: 6px 8px;
+  border: 1px solid #77777f; border-radius: 6px; background: #2a2a2f; color: #d6d6da;
+  font-size: 15px; font-weight: 600;
+}
+.btn:hover { background: #3a3a41; border-color: #9a9aa0; }
+.btn:focus { border-color: #4da3ff; background: #34343c; }
+.btn[uxp-variant="cta"] { background: #ecebe6; border-color: #ecebe6; color: #141414; }
+.btn[uxp-variant="cta"]:hover { background: #ffffff; border-color: #ffffff; }
+.btn[uxp-variant="cta"]:focus { border-color: #4da3ff; }
+#sequencePage .btn[uxp-variant="cta"] { background: #e8662a; border-color: #e8662a; color: #1c0d05; }
+#sequencePage .btn[uxp-variant="cta"]:hover { background: #f47a40; border-color: #f47a40; }
+#sequencePage .btn[uxp-variant="cta"]:focus { border-color: #4da3ff; }
+/* A thin outline marks what can be pressed; a disabled button loses it and fades. */
+.btn[aria-disabled="true"] { opacity: 0.4; border-color: transparent; }
+.cardMain[aria-disabled="true"] { opacity: 0.6; }
+
+/* Home: three colour posters that share the panel height and never squash below their content. */
+#home { display: flex; flex: 1 0 auto; flex-direction: column; background: #000; }
+.card { display: flex; flex-direction: column; flex: 1 0 auto; position: relative; }
+.cardMain { display: flex; flex: 1 0 180px; height: 180px; position: relative; }
+/* Photoshop did not open a card from its picture, so one clear layer on top takes every click. */
+.cardHit { position: absolute; top: 0; right: 0; bottom: 0; left: 0; border: 2px solid transparent; background: rgba(0, 0, 0, 0.01); }
+.art, .art img { pointer-events: none; }
+.cardText { display: flex; flex: 0 0 156px; flex-direction: column; align-items: flex-start; padding: 14px 12px 12px; }
+/* The ring is drawn by the layer, inside the card, so it covers text and picture and the posters stay flush. */
+.cardMain:hover .cardHit { border-color: #6c6c70; }
+.cardMain:active .cardHit { border-color: #6c6c70; background: rgba(0, 0, 0, 0.14); }
+.cardMain:focus .cardHit { border-color: #1565c0; }
+.cardTitle { font-size: 23px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.cardSub { margin-top: auto; font-size: 12px; line-height: 1.35; white-space: nowrap; }
+.dissolveCard { background: #ecebe6; color: #141414; }
+.flowCard { background: #c6d42c; color: #17190a; }
+.sequenceCard { background: #e8662a; color: #1c0d05; }
+.art { display: flex; flex: 1 1 0%; min-width: 0; overflow: hidden; align-items: center; justify-content: center; }
+.dissolveCard .art, .sequenceCard .art { background: #000; }
+.flowCard .art { background: #808000; }
+.art img { flex: 0 0 auto; width: 176px; height: 176px; }
+.copySpace { flex: 0 0 30px; height: 30px; margin-top: 10px; }
+#copyUnrealMaterial {
+  position: absolute; z-index: 1; top: 49px; left: 12px; height: 30px; min-height: 30px; margin: 0; padding: 4px 6px;
+  border: 1px solid #17190a; border-radius: 5px; background: #c6d42c; color: #17190a;
+  font-size: 11px; white-space: nowrap;
+}
+#copyUnrealMaterial:hover { background: #dbe85a; }
+#copyUnrealMaterial:focus { border-color: #1565c0; background: #f1f7a8; }
+#homeFooter { display: flex; flex: 0 0 auto; justify-content: space-between; align-items: center; padding: 9px 12px; font-size: 12px; font-weight: 600; }
+#startupStatus { margin: 0; color: #9a9aa0; font-weight: 400; text-align: right; }
+@media (max-width: 300px) {
+  /* The picture is wider than the space left, so keep the part that reads as the effect. */
+  /* The dissolve shape sits in the middle of its picture, so that card stays centred. */
+  .sequenceCard .art { justify-content: flex-start; }
+  .sequenceCard .art img { width: 240px; height: 240px; margin-left: -12px; }
+}
+
+/* Inner screens: a colour band with the tool name, then a dark body. */
+#pageHeader { display: flex; justify-content: space-between; align-items: flex-start; min-height: 104px; padding: 12px 14px 14px; }
+#pageHeader.dissolveBand { background: #ecebe6; color: #141414; }
+#pageHeader.sequenceBand { background: #e8662a; color: #1c0d05; }
+#pageTitle { align-self: flex-end; font-size: 27px; font-weight: 700; line-height: 1.1; white-space: pre; }
+#homeButton, #homeButton:hover { min-height: 28px; margin: 0 0 0 6px; padding: 2px 9px; border: 1px solid #1c0d05; border-radius: 5px; background: transparent; color: #141414; font-size: 12px; }
+.sequenceBand #homeButton { color: #1c0d05; }
+#homeButton:hover { background: #ffffff; color: #141414; }
+#homeButton:focus { border-color: #1565c0; background: #ffffff; color: #141414; }
+#sequencePage { flex: 1 0 auto; flex-direction: column; padding: 16px 14px 14px; }
+.stepTitle { font-size: 16px; font-weight: 600; }
+.sequenceEnd { margin-top: auto; padding-top: 24px; }
+#sequencePage .hint { margin: 8px 0 0; }
+#dissolvePage { padding: 16px 14px 8px; }
+#dissolveEmpty { flex: 1 0 auto; flex-direction: column; justify-content: center; min-height: 140px; padding: 16px 14px; }
+#emptyMessage { margin: 0; font-size: 27px; font-weight: 700; line-height: 1.15; white-space: pre-line; }
+@media (max-width: 260px) {
+  #emptyMessage { font-size: 22px; }
+  .stepHead h4, .stepTitle { font-size: 14px; }
+  .layerHead .stateCell { flex-basis: 76px; font-size: 11px; }
+}
+.stepHead { display: flex; align-items: center; flex-wrap: wrap; }
+.stepHead h4 { flex: 1 1 auto; margin: 0 4px 0 0; }
+.stepHead #refresh { flex: 0 0 auto; min-height: 28px; margin: 0; padding: 2px 9px; border: 1px solid #5d5d64; border-radius: 5px; background: transparent; font-size: 12px; }
+.stepHead #refresh:hover { background: #2a2a2f; }
+.stepHead #refresh:focus { border-color: #4da3ff; background: #2a2a2f; }
+#dissolvePage .hint { margin: 4px 0 10px; }
+
+.layerRow { display: flex; align-items: center; flex-wrap: nowrap; min-height: 34px; border-bottom: 1px solid #2b2b30; padding: 4px 0; }
+.checkCell { flex: 0 0 24px; display: flex; align-items: center; justify-content: flex-start; }
+.checkCell input { margin: 0; }
+.nameCell { flex: 1 1 0%; min-width: 0; padding: 0 4px; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; word-break: break-word; }
+.stateCell { flex: 0 0 68px; font-size: 13px; text-align: right; white-space: nowrap; }
+.layerHead .stateCell { flex-basis: 84px; }
+.offRow, .offRow .nameCell { color: #77777f; }
+.layerHead, .layerHead .nameCell, .layerHead .stateCell { color: #8e8e96; font-size: 11px; font-weight: 400; white-space: nowrap; }
+.layerRow.layerHead { min-height: 26px; padding: 1px 0; }
+.layerHead input { opacity: 0.7; }
+.groupRow .nameCell { display: flex; align-items: center; }
+.groupRow .nameCell span { min-width: 0; }
+.btn.groupToggle { flex: 0 0 24px; width: 24px; min-height: 24px; margin: 0 4px 0 0; padding: 0; font-size: 12px; }
+
+/* The step buttons stay at the bottom; only the list above them scrolls. */
+#dissolveActions { flex: 0 0 auto; padding: 4px 14px 12px; }
+#dissolveActions #feedbackScroll { max-height: 160px; overflow-y: auto; }
+#opacityDone { margin: 6px 0 0; color: #c5e6cf; font-size: 12px; text-align: center; }
+
+.step { padding: 16px 14px; }
+.step > .btn { min-height: 38px; }
+.disclosure { border-top: 1px solid #2b2b30; padding: 0 0 4px; }
+.disclosure .btn { min-height: 38px; }
+.btn.toggle { justify-content: flex-start; text-align: left; }
+label { display: block; margin: 8px 0; color: #f4f4f2; }
+select, textarea { display: block; width: 100%; margin: 4px 0; }
+textarea { height: 100px; background: #1c1c20; color: #d6d6da; border: 1px solid #2b2b30; border-radius: 6px; }
+input, img { max-width: 100%; }
+img { display: block; }
+img:not([src]), img[src=""] { display: none; }
+.art img { max-width: none; }
+#workFooter { padding: 0 14px 8px; }
+.frame span { overflow-wrap: anywhere; word-break: break-word; }
+
+/* One status element moves to the step that produced the message; only a message is drawn. */
+.slot { width: 100%; }
+#status { margin: 0; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
+#status:not(:empty) { margin: 8px 0 0; padding: 7px 9px; border-radius: 6px; background: #1c1c20; border: 1px solid #2b2b30; line-height: 1.4; }
+#status.error { color: #ffc2a9; }
+#feedback .btn { min-height: 34px; margin: 6px 0 0; font-size: 13px; }
+/* Entry messages on the sequence screen read as the line under the heading. */
+#sequenceTopSlot #status:not(:empty) { margin: 10px 0 0; padding: 2px 0 2px 10px; background: transparent; border: 0; border-left: 4px solid #e8662a; border-radius: 0; color: #ffffff; font-size: 19px; font-weight: 700; }
+#sequenceTopSlot #status.error:not(:empty) { color: #ffc2a9; }
+#sequencePage #sequenceTopSlot + .btn { margin-top: 14px; }
+/* Home results stay inside their card, in the card's own colours. */
+#flowSlot #feedbackScroll, #materialSlot #feedbackScroll, #sequenceSlot #feedbackScroll { padding: 0 8px 8px; }
+#flowSlot #status:not(:empty), #materialSlot #status:not(:empty) { background: #c6d42c; border: 1px solid #17190a; color: #17190a; font-size: 12px; font-weight: 600; }
+#sequenceSlot #status:not(:empty) { background: #e8662a; border: 1px solid #1c0d05; color: #1c0d05; font-size: 12px; font-weight: 600; }
+#homeSlot #feedbackScroll { padding: 0 10px 6px; }
+
+/* A short panel gives the height to the layer list rather than to the band and buttons. */
+@media (max-height: 520px) {
+  #pageHeader { min-height: 60px; padding: 8px 14px; }
+  #pageTitle { font-size: 19px; }
+  #dissolvePage, #sequencePage { padding-top: 10px; }
+  #dissolveActions .btn { min-height: 36px; margin-top: 4px; }
+  #dissolveActions { padding-bottom: 8px; }
+  #sequencePage .btn { min-height: 40px; }
+  .sequenceEnd { padding-top: 14px; }
+}
+@media (max-width: 260px) {
+  .stateCell { flex-basis: 56px; font-size: 11px; }
+}
+@media (min-width: 420px) and (min-height: 600px) {
+  .art img { width: 196px; height: 196px; }
+}
+@media (max-width: 260px) {
+  #sequenceTopSlot #status:not(:empty) { font-size: 16px; }
+}
+@media (max-height: 520px) {
+  #dissolveActions #feedbackScroll { max-height: 96px; }
+}
+#previewLabel { margin: 0 0 4px; color: #ff8a8a; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; word-break: break-word; }

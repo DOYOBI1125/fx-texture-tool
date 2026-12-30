@@ -1,0 +1,70 @@
+[한국어](README.md) | **English**
+
+# FX Texture Tool — Photoshop plugin
+
+## Overview
+
+**Paint layers, get a dissolve map. Smudge, get a flowmap. Draw frames, get a sequence sheet.**
+
+A panel for making effect textures right inside Photoshop.
+
+<img src="docs/images/home.png" alt="FX Texture Tool home screen (simulated render)" width="420">
+
+## Install
+
+1. Download [FX-Texture-Tool-1.0.21.ccx](release/FX-Texture-Tool-1.0.21.ccx?raw=true) and double-click it.
+2. Follow the Creative Cloud desktop prompts.
+3. In Photoshop, open **FX Texture Tool** from the **Plugins** menu.
+
+## Supported versions
+
+Photoshop 26.0 or later is required.
+
+## How to use
+
+Click a card on the home screen to start. Documents must be RGB, 8 or 16 bits per channel.
+
+### Dissolve Texture
+
+<img src="docs/images/dissolve-demo.gif" alt="Painting layers, blending them with SDF, then dissolving" width="100%">
+
+<img src="docs/images/dissolve-panel.png" alt="Dissolve screen" width="320">
+
+1. Paint a white silhouette on each layer. Each upper shape must fit inside the shape below it. I build up the erosion by erasing a little more on each layer.
+2. Check the layer list. Every selectable layer is checked; `Select All` toggles them. Background, hidden and locked layers cannot be selected. Up to 32 layers.
+3. Optionally press `Distribute Opacity` to spread opacity evenly from bottom to top.
+4. Press `Create Dissolve Texture`. The result is added at the top of the document; save the file from Photoshop yourself.
+
+The list follows layers as you add or delete them, and `Refresh` reads them again. Layers with masks, clipping, effects or blend modes are not supported. `Advanced Dissolve Options` in the panel menu holds the silhouette source, timing, blank layers and onion skin.
+
+### Flowmap
+
+<img src="docs/images/flowmap-demo.gif" alt="Liquifying UVs into a flowmap, then a texture flowing along it" width="100%">
+
+1. With a document of the size you want open, click the `Flowmap` card.
+2. A separate document filled with UVs is created and Liquify opens. The first run adds a `FlowMap` set to the Actions panel.
+3. Smudge the flow and press **OK**. The `FinalFlowmap` layer in the new document is the result. Your original document is not changed, and nothing is saved automatically.
+
+### Frame Sequence
+
+<img src="docs/images/sequence-demo.gif" alt="Drawing frames, making a 3x3 sheet, then playing it" width="100%">
+
+<img src="docs/images/sequence-panel.png" alt="Frame Sequence screen" width="320">
+
+1. Click the `Frame Sequence` card. Without an animation it creates four frames (`Frame 01`–`04`) and opens the Timeline. Video timeline documents are left as they are.
+2. Draw on each frame. For more, select one frame in the Timeline and press `Add Next Frame`.
+3. Press `Create Frame Sheet` to add a square grid sheet layer. Empty cells are black.
+
+### Copy Unreal Material
+
+Copies flowmap material nodes to the clipboard. Paste them into an Unreal material graph. The texture slots arrive empty: assign textures to `FlowMap` and `MainTexture`, then connect the outputs.
+
+## Credits
+
+The Flowmap feature uses Epic Games' FlowMap Photoshop action (`plugin/resources/FlowMap.atn`, also included in the installer). Source: Epic Games' article [Photoshop Generated Flow Maps](https://www.unrealengine.com/blog/photoshop-generated-flow-maps). The rights to that file belong to Epic Games. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Development
+
+Run the tests with `node --test tests/*.test.js` on Node.js 20 or later.
+
+The animations are illustrations of each feature, and the panel pictures are simulated renders.
