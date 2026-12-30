@@ -13,8 +13,10 @@ You just draw. The panel blends dissolve maps, converts flowmaps and lays out se
 ## Install
 
 1. Download [FX-Texture-Tool-1.0.21.ccx](release/FX-Texture-Tool-1.0.21.ccx?raw=true) and double-click it.
-2. Follow the Creative Cloud desktop prompts.
+2. When Creative Cloud desktop opens, click **Install**, then **OK**.
 3. In Photoshop, open **FX Texture Tool** from the **Plugins** menu.
+
+<img src="docs/images/install-en.png" alt="Install steps: double-click the file, Install, OK, then open FX Texture Tool from the Plugins menu" width="100%">
 
 ## Supported versions
 
@@ -67,4 +69,4 @@ The Flowmap feature uses Epic Games' FlowMap Photoshop action (`plugin/resources
 
 Run the tests with `node --test tests/*.test.js` on Node.js 20 or later.
 
-The animations are illustrations of each feature, and the panel pictures are simulated renders.
+The animations are illustrations of each feature, and the panel pictures are simulated renders. The install guide uses real screen captures (Korean UI).
