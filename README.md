@@ -8,7 +8,7 @@
 
 레이어를 하나씩 내보내고, 다른 툴로 합치고, 칸에 맞춰 배치하던 일을 이제 Photoshop 안에서 끝냅니다.
 
-<img src="docs/images/home.png" alt="FX Texture Tool 홈 화면 (모의 렌더)" width="420">
+<img src="docs/images/home.png" alt="FX Texture Tool 홈 화면" width="310">
 
 ## 설치
 
@@ -69,4 +69,4 @@ Flowmap 기능은 Epic Games의 FlowMap Photoshop 액션(`plugin/resources/FlowM
 
 Node.js 20 이상에서 `node --test tests/*.test.js`로 테스트를 실행합니다.
 
-움짤은 기능 설명용으로 만든 그림이며, 패널 화면 그림은 모의 렌더입니다. 설치 안내 그림은 실제 화면을 캡처한 것입니다.
+움짤은 기능 설명용으로 만든 그림이며, Dissolve와 Frame Sequence의 패널 그림은 모의 렌더입니다. 홈 화면과 설치 안내 그림은 실제 화면을 캡처한 것입니다.

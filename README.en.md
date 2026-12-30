@@ -8,7 +8,7 @@
 
 You just draw. The panel blends dissolve maps, converts flowmaps and lays out sequence sheets, right inside Photoshop.
 
-<img src="docs/images/home.png" alt="FX Texture Tool home screen (simulated render)" width="420">
+<img src="docs/images/home.png" alt="FX Texture Tool home screen" width="310">
 
 ## Install
 
@@ -69,4 +69,4 @@ The Flowmap feature uses Epic Games' FlowMap Photoshop action (`plugin/resources
 
 Run the tests with `node --test tests/*.test.js` on Node.js 20 or later.
 
-The animations are illustrations of each feature, and the panel pictures are simulated renders. The install guide uses real screen captures (Korean UI).
+The animations are illustrations of each feature, and the Dissolve and Frame Sequence panel pictures are simulated renders. The home screen and the install guide are real screen captures (the install guide shows the Korean UI).
