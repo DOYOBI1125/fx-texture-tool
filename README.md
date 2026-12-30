@@ -30,7 +30,7 @@ Photoshop 26.0 이상이 필요합니다.
 
 <img src="docs/images/dissolve-demo.gif" alt="레이어를 그리고 SDF로 합쳐 디졸브하는 과정" width="100%">
 
-<img src="docs/images/dissolve-panel.png" alt="Dissolve 화면" width="320">
+<img src="docs/images/dissolve-panel.png" alt="Dissolve 화면" width="250">
 
 1. 레이어마다 흰 실루엣을 그립니다. 위 레이어의 모양은 아래 레이어의 모양 안에 있어야 합니다. 저는 지우개로 조금씩 지워 가며 침식을 만들어 나갑니다.
 2. 목록에서 사용할 레이어를 확인합니다. 고를 수 있는 레이어는 모두 체크되어 있고, `Select All`로 한 번에 바꿀 수 있습니다. 배경·숨김·잠금 레이어는 고를 수 없습니다. 최대 32장입니다.
@@ -51,7 +51,7 @@ Photoshop 26.0 이상이 필요합니다.
 
 <img src="docs/images/sequence-demo.gif" alt="프레임을 그리고 3x3 시트로 만들어 재생하는 과정" width="100%">
 
-<img src="docs/images/sequence-panel.png" alt="Frame Sequence 화면" width="320">
+<img src="docs/images/sequence-panel.png" alt="Frame Sequence 화면" width="250">
 
 1. `Frame Sequence` 카드를 누릅니다. 애니메이션이 없으면 프레임 4장(`Frame 01`~`04`)을 만들고 Timeline을 엽니다. 비디오 타임라인 문서는 바꾸지 않습니다.
 2. 프레임마다 그림을 그립니다. 더 필요하면 Timeline에서 프레임 하나를 고르고 `Add Next Frame`을 누릅니다.
@@ -69,4 +69,4 @@ Flowmap 기능은 Epic Games의 FlowMap Photoshop 액션(`plugin/resources/FlowM
 
 Node.js 20 이상에서 `node --test tests/*.test.js`로 테스트를 실행합니다.
 
-움짤은 기능 설명용으로 만든 그림이며, Dissolve와 Frame Sequence의 패널 그림은 모의 렌더입니다. 홈 화면과 설치 안내 그림은 실제 화면을 캡처한 것입니다.
+움짤은 기능 설명용으로 만든 그림이며, 패널 화면과 설치 안내 그림은 실제 화면을 캡처한 것입니다.

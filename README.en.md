@@ -30,7 +30,7 @@ Click a card on the home screen to start. Documents must be RGB, 8 or 16 bits pe
 
 <img src="docs/images/dissolve-demo.gif" alt="Painting layers, blending them with SDF, then dissolving" width="100%">
 
-<img src="docs/images/dissolve-panel.png" alt="Dissolve screen" width="320">
+<img src="docs/images/dissolve-panel.png" alt="Dissolve screen" width="250">
 
 1. Paint a white silhouette on each layer. Each upper shape must fit inside the shape below it. I build up the erosion by erasing a little more on each layer.
 2. Check the layer list. Every selectable layer is checked; `Select All` toggles them. Background, hidden and locked layers cannot be selected. Up to 32 layers.
@@ -51,7 +51,7 @@ The list follows layers as you add or delete them, and `Refresh` reads them agai
 
 <img src="docs/images/sequence-demo.gif" alt="Drawing frames, making a 3x3 sheet, then playing it" width="100%">
 
-<img src="docs/images/sequence-panel.png" alt="Frame Sequence screen" width="320">
+<img src="docs/images/sequence-panel.png" alt="Frame Sequence screen" width="250">
 
 1. Click the `Frame Sequence` card. Without an animation it creates four frames (`Frame 01`–`04`) and opens the Timeline. Video timeline documents are left as they are.
 2. Draw on each frame. For more, select one frame in the Timeline and press `Add Next Frame`.
@@ -69,4 +69,4 @@ The Flowmap feature uses Epic Games' FlowMap Photoshop action (`plugin/resources
 
 Run the tests with `node --test tests/*.test.js` on Node.js 20 or later.
 
-The animations are illustrations of each feature, and the Dissolve and Frame Sequence panel pictures are simulated renders. The home screen and the install guide are real screen captures (the install guide shows the Korean UI).
+The animations are illustrations of each feature, and the panel pictures and the install guide are real screen captures (Korean Photoshop UI).
