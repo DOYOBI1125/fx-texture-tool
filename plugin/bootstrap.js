@@ -1,7 +1,7 @@
 "use strict";
 // Register the manifest entrypoint before loading feature code. No document API is used.
 const { entrypoints } = require("uxp");
-const VERSION = "1.0.22";
+const VERSION = "1.0.23";
 let initialized = false, waitingForDOM = false, panelActions;
 async function provenance() {
   try {

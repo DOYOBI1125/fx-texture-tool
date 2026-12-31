@@ -85,7 +85,7 @@ function mount(modules, material) {
         const ids = flat(sim.docs[0].layers).filter(item => item.kind === "normal" && !item.isBackgroundLayer).map(item => item.id).reverse(), k = ids.indexOf(layerID);
         const size = sim.nested ? Math.max(8, 56 - k * 8) : 24, left = sim.nested ? (64 - size) / 2 : 4 + k * 12;
         return { sourceBounds: { left, top: (64 - size) / 2 }, imageData: { width: size, height: size, components: 4, componentSize: 8, colorSpace: "RGB",
-          async getData() { return new Uint8Array(size * size * 4).fill(255); }, dispose() {} } };
+          async getData() { return new Uint8Array(size * size * 4).fill(sim.blank?.includes(layerID) ? 0 : 255); }, dispose() {} } };
       },
       async createImageDataFromBuffer(data, info) { return { data, width: info.width, height: info.height, dispose() {} }; },
       async putPixels() { sim.calls.push("putPixels"); },
@@ -149,7 +149,7 @@ function audit() {
       offset += segment.length + 1;
     }
   }
-  const controls = [...panel.querySelectorAll(".btn, .cardTitle, .cardSub, .stepTitle, #status, #pageTitle, .art, #homeFooter")].filter(shown);
+  const controls = [...panel.querySelectorAll(".btn, .cardTitle, .cardSub, .stepTitle, #status, #pageTitle, #drawGuide, .art, #homeFooter")].filter(shown);
   for (let i = 0; i < controls.length; i++) for (let j = i + 1; j < controls.length; j++) {
     const a = controls[i], b = controls[j];
     if (a.contains(b) || b.contains(a)) continue;
@@ -209,6 +209,8 @@ const scenarios = {
   "08-dissolve-failure": [...dissolveIn, "sim.nested=false", click("exportSDF"), expect(`${text("status")}.includes("outside")`, "failure shown"),
     expect(`document.getElementById("preview").src.startsWith("data:image/jpeg")`, "problem preview shown"),
     expect(`${text("previewLabel")}.startsWith("Outside")`, "preview is labelled")],
+  "08d-dissolve-empty-layer": [...dissolveIn, "sim.blank=[sim.docs[0].layers[0].id]", click("exportSDF"), expect(`${text("status")}.includes("empty")`, "names the empty layer")],
+  "08e-dissolve-all-empty": [open("many"), click("openDissolve"), "sim.blank=sim.docs[0].layers.map(layer => layer.id)", click("exportSDF"), expect(`${text("status")}.includes("more")`, "short list")],
   "08b-dissolve-retry": [...dissolveIn, "sim.nested=false", click("exportSDF"), "sim.nested=true", click("exportSDF"), expect(`${text("status")}.includes("Added")`, "retry succeeds"),
     expect(`!document.getElementById("preview").src.startsWith("data:")`, "old preview cleared")],
   "08c-dissolve-failure-long-name": [open("groups"), click("openDissolve"), "sim.nested=false", click("exportSDF"), expect(`${text("status")}.includes("goes")`, "names the layers"),

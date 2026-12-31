@@ -31,6 +31,22 @@ function alphaCoverage(snapshot) {
     (_, i) => snapshot.data[i * 4 + 3]
   );
 }
+// A drawing with no pixel in its mask would become a black step, so the calculation stops and names it.
+function requireShapes(drawings) {
+  const missing = drawings.filter(drawing => !drawing.mask.includes(1));
+  if (!missing.length) return;
+  const short = name => name.length > 24 ? name.slice(0, 23) + "…" : name;
+  const names = missing.slice(0, 3).map(drawing => `"${short(drawing.name)}"`).join(", ") + (missing.length > 3 ? ` and ${missing.length - 3} more` : "");
+  const one = missing.length === 1, subject = (one ? "Layer " : "Layers ") + names;
+  // Fully transparent is empty. Paint that the mask ignores (faint, or dark in brightness mode) is not.
+  const transparent = missing.every(drawing => !drawing.painted);
+  throw new Error(transparent
+    ? `${subject} ${one ? "is" : "are"} empty. Paint ${one ? "a shape" : "them"} first.`
+    : `${subject} ${one ? "has" : "have"} no solid shape. Paint ${one ? "it" : "them"} solid white.`);
+}
+function drawingOf(name, snapshot, mode) {
+  return { name, mask: maskFromPixels(snapshot, mode), painted: alphaCoverage(snapshot).some(Boolean) };
+}
 function grayRGBA(result) {
   const data = result.maximum === 255 ? new Uint8Array(result.data.length * 4) : new Uint16Array(result.data.length * 4);
   for (let i = 0; i < result.data.length; i++) {
@@ -39,4 +55,4 @@ function grayRGBA(result) {
   }
   return data;
 }
-module.exports = { expandPixels, maskFromPixels, alphaCoverage, grayRGBA };
+module.exports = { expandPixels, maskFromPixels, alphaCoverage, grayRGBA, drawingOf, requireShapes };

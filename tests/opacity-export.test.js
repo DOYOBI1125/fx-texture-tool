@@ -90,8 +90,10 @@ test("8/16bit alpha export preserves coverage separately from integer timing", a
     assert.deepEqual(replayGray(result.maximum), [0, 0, 0, 0, 0, 0, 0]);
   }
 });
+// The fixture paints red, which the brightness mode does not count as a shape.
+function paintWhite(f) { for (const layer of f.doc.layers.slice(2)) for (let i = 0; i < layer.data.length; i += 4) if (layer.data[i + 3]) layer.data.fill(f.maximum, i, i + 3); }
 test("luminance mode keeps an opaque timing map", async () => {
-  const f = fixture();
+  const f = fixture(); paintWhite(f);
   const { result } = await f.api.exportLayer(7, f.frames, { mask: "luminance" });
   assert.equal(result.coverage, undefined);
   assert.ok(f.output.every((value, i) => i % 4 !== 3 || value === f.maximum));
@@ -114,4 +116,39 @@ test("non-nested silhouettes and invalid timing rollback100% normalization witho
 test("output chooser cancellation completes before modal or opacity changes; no file writer is claimed",async()=>{
   const f=fixture();assert.deepEqual(await f.api.exportLayer(7,f.frames,{chooseOutput:async()=>null}),{cancelled:true});assert.deepEqual(f.events,[]);assert.equal(f.doc.layers[2].opacity,17);
   await assert.rejects(f.api.exportLayer(7,f.frames,{chooseOutput:async()=>{throw Error("picker failure");}}),/picker failure/);assert.deepEqual(f.events,[]);
+});
+
+// An empty layer in Photoshop has no bounds, so nothing is read for it.
+function erase(f, id) { const layer = f.doc.layers.find(l => l.id === id); layer.data.fill(0); layer.boundsNoEffects = { left: 0, top: 0, right: 0, bottom: 0 }; }
+async function assertStopped(f, frames, options, message) {
+  const opacities = f.doc.layers.map(l => l.opacity), layers = f.doc.layers.slice();
+  await assert.rejects(f.api.exportLayer(7, frames, options), { message });
+  assert.deepEqual(f.doc.layers.map(l => l.opacity), opacities);
+  assert.deepEqual(f.doc.layers, layers);
+  assert.ok(!f.events.includes("create") && !f.events.includes("commit"));
+}
+test("a single empty layer stops Create and names it, without changing the document", async () => {
+  const f = fixture(); erase(f, 10); f.doc.layers[2].name = "01";
+  await assertStopped(f, [f.frames[0]], {}, 'Layer "01" is empty. Paint a shape first.');
+});
+test("some empty layers among painted ones are all named, briefly", async () => {
+  const two = fixture(); two.doc.layers.slice(2).forEach((l, k) => l.name = "0" + (k + 1));
+  erase(two, 11); erase(two, 14);
+  await assertStopped(two, two.frames, {}, 'Layers "02", "05" are empty. Paint them first.');
+  const many = fixture(); many.doc.layers.slice(2).forEach((l, k) => l.name = "0" + (k + 1));
+  for (const id of [10, 11, 12, 13]) erase(many, id);
+  await assertStopped(many, many.frames, {}, 'Layers "01", "02", "03" and 1 more are empty. Paint them first.');
+});
+test("paint the mask ignores stops too: black follows the Silhouette from setting", async () => {
+  const black = () => { const f = fixture(); paintWhite(f); const layer = f.doc.layers[2]; layer.name = "01";
+    for (let i = 0; i < layer.data.length; i += 4) layer.data.fill(0, i, i + 3); return f; };
+  // Alpha only (default) ignores colour, so black paint is a shape.
+  const alpha = black(); await alpha.api.exportLayer(7, alpha.frames);
+  assert.ok(alpha.events.includes("commit"));
+  const bright = black();
+  await assertStopped(bright, bright.frames, { mask: "luminance" }, 'Layer "01" has no solid shape. Paint it solid white.');
+});
+test("all layers painted creates the output", async () => {
+  const f = fixture(); await f.api.exportLayer(7, f.frames);
+  assert.ok(f.events.includes("create") && f.events.includes("commit"));
 });

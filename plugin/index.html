@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>
 <div id="vfx-panel"><div id="scrollArea">
-<div id="pageHeader" style="display:none"><div id="pageTitle"></div><div class="btn" role="button" tabindex="0" id="homeButton" aria-label="Back to tool selection">Home</div></div>
+<div id="pageHeader" style="display:none"><div id="pageTitle"></div><div id="drawGuide"><p>Start with the full shape on the bottom&nbsp;layer.</p><p>Duplicate it, erase a little, and repeat&nbsp;upward.</p><p>4–8 layers usually work&nbsp;best.</p></div><div class="btn" role="button" tabindex="0" id="homeButton" aria-label="Back to tool selection">Home</div></div>
 <section id="home">
 <div class="card dissolveCard">
 <div class="cardMain" id="openDissolve" role="button" tabindex="0" aria-label="Dissolve Texture">
@@ -28,7 +28,7 @@
 </div>
 <div class="slot" id="sequenceSlot"></div>
 </div>
-<div id="homeFooter"><div>FX Texture Tool</div><p id="startupStatus" role="status">1.0.22 loading</p></div>
+<div id="homeFooter"><div>FX Texture Tool</div><p id="startupStatus" role="status">1.0.23 loading</p></div>
 </section>
 <section id="sequencePage" style="display:none">
 <div class="stepTitle">Draw one image per&nbsp;frame</div>
@@ -46,7 +46,6 @@
 <section id="dissolveEmpty" style="display:none"><p id="emptyMessage" role="status">Open or Create a Document</p></section>
 <section id="dissolvePage" style="display:none">
 <div class="stepHead"><h4>Select Layers</h4><div class="btn" role="button" tabindex="0" uxp-variant="secondary" id="refresh">Refresh</div></div>
-<p class="hint">Order: bottom → top</p>
 <div class="slot" id="layersSlot"></div>
 <p id="noLayers" role="status" style="display:none">Add a layer to this document.</p>
 <div class="layerTable" role="table" aria-label="Layers in the current document"><div class="layerRow layerHead" role="row"><div class="checkCell" role="columnheader"><input id="selectAll" type="checkbox" aria-label="No selectable layers" aria-checked="false" disabled></div><span class="nameCell" role="columnheader">Select All</span><span class="stateCell" role="columnheader" id="opacityHead">New Opacity</span></div>

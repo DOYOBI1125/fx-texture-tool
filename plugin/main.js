@@ -3,7 +3,7 @@ const ps = require("photoshop"), uxp = require("uxp");
 const { makeAdapter } = require("./host/adapter");
 const { stage0 } = require("./host/stage0");
 const { dissolve, previewDissolve } = require("./core/dissolve");
-const { maskFromPixels, alphaCoverage } = require("./core/pixels");
+const { alphaCoverage, drawingOf, requireShapes } = require("./core/pixels");
 const { makeWorkspace } = require("./host/workspace");
 const { makeEpicFlowMap } = require("./host/epic-flow-map");
 const { makeFrameSequence } = require("./host/frame-sequence");
@@ -710,17 +710,18 @@ press($("calculate"), () => run(async () => {
   invalidate(); status("Reading input…");
   confirmedFrames();
   const doc = confirmedTarget(), bits = doc.bitsPerChannel === ps.constants.BitsPerChannelType.SIXTEEN ? 16 : 8;
-  const history = doc.activeHistoryState.id, masks = [], mode = $("mask").value;
+  const history = doc.activeHistoryState.id, drawings = [], mode = $("mask").value;
   if (doc.width * doc.height * (frames.length + 64) > 256 * 1024 * 1024) throw new Error("Exceeds the 256 MiB calculation limit.");
   let coverage;
   for (const frame of frames) {
     const input = await adapter.readLayer(documentID, frame.id, { dissolveFrame: true });
     if (input.historyStateID !== history) throw new Error("The document changed while the input layers were being read.");
-    if (!masks.length && mode === "alpha") coverage = alphaCoverage(input);
-    masks.push(maskFromPixels(input, mode));
+    if (!drawings.length && mode === "alpha") coverage = alphaCoverage(input);
+    drawings.push(drawingOf(frame.name, input, mode));
     snapshot = { documentID, historyStateID: history, width: doc.width, height: doc.height, bits, colorProfile: input.colorProfile };
   }
-  result = await dissolve(masks, doc.width, doc.height, { bits, weights: frames.map(f => f.weight), cancelled: () => cancelled });
+  requireShapes(drawings);
+  result = await dissolve(drawings.map(drawing => drawing.mask), doc.width, doc.height, { bits, weights: frames.map(f => f.weight), cancelled: () => cancelled });
   result.coverage = coverage;
   status(`Calculated. Integer keys: ${result.keys.join(", ")}; max ${result.maximum}. ${result.warnings.join(" ")}`);
 }, undefined, true, "calculateSlot"));

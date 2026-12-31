@@ -12,7 +12,7 @@ You just draw. The panel blends dissolve maps, converts flowmaps and lays out se
 
 ## Install
 
-1. Download [FX-Texture-Tool-1.0.22.ccx](release/FX-Texture-Tool-1.0.22.ccx?raw=true) and double-click it.
+1. Download [FX-Texture-Tool-1.0.23.ccx](release/FX-Texture-Tool-1.0.23.ccx?raw=true) and double-click it.
 2. When Creative Cloud desktop opens, click **Install**, then **OK**.
 3. In Photoshop, open **FX Texture Tool** from the **Plugins** menu.
 
@@ -32,7 +32,7 @@ Click a card on the home screen to start. Documents must be RGB, 8 or 16 bits pe
 
 <img src="docs/images/dissolve-panel.png" alt="Dissolve screen" width="250">
 
-1. Paint a white silhouette on each layer. Each upper shape must fit inside the shape below it. I build up the erosion by erasing a little more on each layer.
+1. Paint the full shape in white on the bottom layer. Duplicate it, erase a little, and repeat upward; 4–8 layers usually work best. Each upper shape must fit inside the shape below it. If a layer is empty, nothing is created and the panel names the layer.
 2. Check the layer list. Every selectable layer is checked; `Select All` toggles them. Background, hidden and locked layers cannot be selected. Up to 32 layers.
 3. Optionally press `Distribute Opacity` to spread opacity evenly from bottom to top.
 4. Press `Create Dissolve Texture`. The result is added at the top of the document; save the file from Photoshop yourself.

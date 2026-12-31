@@ -12,7 +12,7 @@
 
 ## 설치
 
-1. [FX-Texture-Tool-1.0.22.ccx](release/FX-Texture-Tool-1.0.22.ccx?raw=true)를 내려받아 더블 클릭합니다.
+1. [FX-Texture-Tool-1.0.23.ccx](release/FX-Texture-Tool-1.0.23.ccx?raw=true)를 내려받아 더블 클릭합니다.
 2. Creative Cloud 데스크톱이 열리면 **설치**, 이어서 **확인**을 누릅니다.
 3. Photoshop에서 **플러그인(Plugins)** 메뉴의 **FX Texture Tool**을 엽니다.
 
@@ -32,7 +32,7 @@ Photoshop 26.0 이상이 필요합니다.
 
 <img src="docs/images/dissolve-panel.png" alt="Dissolve 화면" width="250">
 
-1. 레이어마다 흰 실루엣을 그립니다. 위 레이어의 모양은 아래 레이어의 모양 안에 있어야 합니다. 저는 지우개로 조금씩 지워 가며 침식을 만들어 나갑니다.
+1. 맨 아래 레이어에 흰색으로 전체 모양을 그립니다. 그 레이어를 복제해 지우개로 조금씩 지우는 일을 반복하며 위로 쌓습니다. 보통 4~8겹이 적당합니다. 위 레이어의 모양은 아래 레이어의 모양 안에 있어야 하며, 빈 레이어가 있으면 결과를 만들지 않고 레이어 이름을 알려 줍니다.
 2. 목록에서 사용할 레이어를 확인합니다. 고를 수 있는 레이어는 모두 체크되어 있고, `Select All`로 한 번에 바꿀 수 있습니다. 배경·숨김·잠금 레이어는 고를 수 없습니다. 최대 32장입니다.
 3. 필요하면 `Distribute Opacity`를 눌러 아래에서 위로 불투명도를 고르게 나눕니다.
 4. `Create Dissolve Texture`를 누르면 문서 맨 위에 결과가 추가됩니다. 파일 저장은 Photoshop에서 직접 합니다.

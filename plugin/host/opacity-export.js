@@ -1,6 +1,6 @@
 "use strict";
 const { dissolve } = require("../core/dissolve");
-const { maskFromPixels, alphaCoverage, grayRGBA } = require("../core/pixels");
+const { alphaCoverage, grayRGBA, drawingOf, requireShapes } = require("../core/pixels");
 function makeOpacityExport(ps, adapter) {
   function target(id) {
     const doc=adapter.documentById(id);
@@ -80,7 +80,7 @@ function makeOpacityExport(ps, adapter) {
       if(doc.width*doc.height*(copy.length+64)>256*1024*1024) throw new Error("Exceeds the 256 MiB calculation limit.");
       check(context,options);
       return adapter.inHistory(context,doc,"VFX Create Dissolve Map",async()=> {
-        const mode=options.mask||"alpha", masks=[];
+        const mode=options.mask||"alpha", drawings=[];
         let colorProfile, coverage;
         for(const layer of selected) {
           check(context,options);
@@ -89,9 +89,11 @@ function makeOpacityExport(ps, adapter) {
           const pixels=await adapter.readLayer(documentID,layer.id,{liveModal:true,dissolveFrame:true});
           check(context,options);
           if (opacity !== 100) layer.opacity = opacity;
-          if(!masks.length && mode==="alpha") coverage=alphaCoverage(pixels);
-          masks.push(maskFromPixels(pixels,mode));colorProfile=pixels.colorProfile;
+          if(!drawings.length && mode==="alpha") coverage=alphaCoverage(pixels);
+          drawings.push(drawingOf(layer.name,pixels,mode));colorProfile=pixels.colorProfile;
         }
+        requireShapes(drawings);
+        const masks=drawings.map(drawing=>drawing.mask);
         const bits=doc.bitsPerChannel===ps.constants.BitsPerChannelType.SIXTEEN?16:8;
         const result=await dissolve(masks,doc.width,doc.height,{bits,weights:copy.map(f=>f.weight),cancelled:()=>context.isCancelled || options.cancelled && options.cancelled()});
         result.coverage=coverage;

@@ -143,3 +143,20 @@ test("undefined UV is reported and transparent RGB does not bleed in sampler", a
   const map = uvMap(2, 1); map.data[3] = 0;
   const result = await preview(source, map, { ...fast, mode: "uv" }); assert.equal(result.undefinedUV, 1); assert.equal(result.data[3], 0);
 });
+
+test("the guided workflow, duplicating the full shape and erasing a little upward, dissolves layer by layer", async () => {
+  const { dissolve, threshold } = require("../plugin/core/dissolve");
+  const size = 64, layers = [];
+  let shape = Uint8Array.from({ length: size * size }, (_, i) => Number(Math.hypot(i % size - 32, Math.floor(i / size) - 32) <= 28));
+  const erase = (x, y, radius) => { shape = shape.map((v, i) => v && Number(Math.hypot(i % size - x, Math.floor(i / size) - y) > radius)); layers.push(shape); };
+  layers.push(shape);
+  erase(60, 32, 14); // a bite out of the edge
+  erase(24, 24, 7);  // a hole in the middle
+  erase(32, 40, 0);  // a single pixel
+  layers.push(shape); // a duplicate left as it is
+  shape = shape.map((v, i) => v && Number(Math.abs(i % size - 32) > 3)); layers.push(shape); // split in two
+  erase(18, 36, 12);
+  const result = await dissolve(layers, size, size, { bits: 8 });
+  layers.forEach((mask, k) => assert.deepEqual(threshold(result.data, result.keys[k]), mask, "layer " + (k + 1)));
+  assert.ok(threshold(result.data, result.maximum).every(v => !v));
+});

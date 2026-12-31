@@ -988,3 +988,35 @@ test("the message box is drawn only while there is a message", async () => {
   await click("openDissolve"); await click("homeButton");
   assert.equal(h.nodes.get("status").textContent, ""); assert.equal(filled(), false, "the box leaves with the message");
 });
+test("an empty layer stops Create and Calculate Only with its name; painting it is enough", async () => {
+  const {doc, ps, h, click} = homeFixture();
+  const layer = (id, name) => ({id, name, kind:"normal", visible:true, opacity:100});
+  doc.layers = [layer(3, "02"), layer(2, "01")];
+  ps.action = {batchPlay:async () => [{}]};
+  let painted = false;
+  ps.imaging.getPixels = async ({layerID}) => ({sourceBounds:{left:0, top:0}, imageData:{width:2, height:2, components:4, componentSize:8, colorSpace:"RGB",
+    getData:async () => new Uint8Array(16).fill(layerID === 2 || painted ? 255 : 0), dispose() {}}});
+  const status = () => h.nodes.get("status").textContent.replace(/\u00a0/g, " ");
+  await click("openDissolve");
+  await click("exportSDF");
+  assert.equal(status(), 'Not created. Layer "02" is empty. Paint a shape first.');
+  await click("calculate");
+  assert.equal(status(), 'Layer "02" is empty. Paint a shape first.');
+  assert.equal(doc.layers.length, 2);
+  assert.deepEqual(doc.layers.map(item => item.opacity), [100, 100]);
+  painted = true;
+  await click("calculate");
+  assert.match(status(), /^Calculated/);
+  await click("exportSDF");
+  assert.match(status(), /✓/);
+});
+test("the drawing guide lives in the header and only the Dissolve header shows it", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../plugin/index.html"), "utf8"), css = fs.readFileSync(path.join(__dirname, "../plugin/style.css"), "utf8");
+  const header = html.slice(html.indexOf('id="pageHeader"'), html.indexOf('id="homeButton"'));
+  assert.ok(header.includes('id="drawGuide"'));
+  for (const line of ["Start with the full shape on the bottom layer.", "Duplicate it, erase a little, and repeat upward.", "4–8 layers usually work best."])
+    assert.ok(header.replace(/&nbsp;/g, " ").includes(`<p>${line}</p>`), line);
+  assert.match(css, /#drawGuide \{ display: none; \}/);
+  assert.match(css, /\.dissolveBand #drawGuide \{ display: block;/);
+  assert.doesNotMatch(css, /\.sequenceBand #drawGuide/);
+});
